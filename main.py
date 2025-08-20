@@ -5,8 +5,10 @@ def main():
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
-    while (True):
+    clock = pygame.time.Clock()
+    dt = 0
 
+    while (True):
         # To check for close window command.
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -14,6 +16,9 @@ def main():
 
         screen.fill(color="black")
         pygame.display.flip()
+
+        # 60 FPS
+        dt = clock.tick(60) / 1000
 
     print("Starting Asteroids!")
     print(f"Screen width: {SCREEN_WIDTH}")
